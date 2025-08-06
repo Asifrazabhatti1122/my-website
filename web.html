@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>COMSATS Sahiwal Past Papers</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      margin: 0;
+      padding: 0;
+      background-size: cover;
+      background-position: center;
+      background-image: url('cui-bg-1.jpg'); /* Background for first page */
+    }
+    header {
+      background-color: #b30000cc;
+      color: white;
+      padding: 20px;
+      text-align: center;
+    }
+    nav {
+      background-color: #cc0000;
+      display: flex;
+      justify-content: center;
+      padding: 10px 0;
+    }
+    nav a {
+      color: white;
+      text-decoration: none;
+      margin: 0 20px;
+      font-weight: bold;
+    }
+    nav a:hover {
+      text-decoration: underline;
+    }
+    section {
+      background-color: #ffe6e6cc;
+      margin: 40px auto;
+      padding: 20px;
+      width: 90%;
+      max-width: 700px;
+      border-radius: 8px;
+      box-shadow: 0 0 10px rgba(204, 0, 0, 0.2);
+    }
+    label {
+      display: block;
+      margin-top: 10px;
+      font-weight: bold;
+      color: #990000;
+    }
+    select, input {
+      width: 100%;
+      padding: 8px;
+      margin-top: 5px;
+      border: 1px solid #ccc;
+      border-radius: 4px;
+    }
+    button {
+      margin-top: 20px;
+      padding: 10px 15px;
+      background-color: #cc0000;
+      color: white;
+      border: none;
+      border-radius: 4px;
+      cursor: pointer;
+    }
+    button:hover {
+      background-color: #a30000;
+    }
+    footer {
+      background-color: #b30000;
+      color: white;
+      text-align: center;
+      padding: 15px 10px;
+      width: 100%;
+    }
+    .pdf-entry {
+      background-color: #fff;
+      padding: 10px;
+      margin-top: 15px;
+      border: 1px solid #ccc;
+      border-radius: 5px;
+    }
+    .pdf-entry strong {
+      color: #cc0000;
+    }
+  </style>
+  <script>
+    document.addEventListener("DOMContentLoaded", function () {
+      const courseDropdown = document.getElementById("course");
+      const departmentDropdown = document.getElementById("department");
+      const departmentCourses = {
+        cs: ["CS101", "CS201", "CS301"],
+        se: ["SE101", "SE201"],
+        ds: ["DS101", "DS201"],
+        bba: ["MGT101", "FIN201"],
+        eng: ["ENGR101", "ENGR202"],
+        food: ["FDSC101", "FDSC202"]
+      };
+      departmentDropdown.addEventListener("change", function () {
+        const selected = departmentDropdown.value;
+        const courses = departmentCourses[selected] || [];
+        courseDropdown.innerHTML = courses.map(course => `<option value="${course}">${course}</option>`).join("");
+      });
+
+      const paperForm = document.getElementById("paperForm");
+      paperForm.addEventListener("submit", function(e) {
+        e.preventDefault();
+        document.body.style.backgroundImage = "url('cui-bg-2.jpg')";
+        document.getElementById("payment-section").scrollIntoView({ behavior: 'smooth' });
+      });
+
+      const phoneBtn = document.getElementById("call-btn");
+      const emailBtn = document.getElementById("email-btn");
+      phoneBtn.addEventListener("click", function () {
+        if (confirm("Do you want to call me on phone or WhatsApp? Click OK for Phone Call, Cancel for WhatsApp.")) {
+          if (confirm("Are you sure you want to call +92 303 9977330?")) {
+            window.location.href = "tel:+923039977330";
+          }
+        } else {
+          if (confirm("Do you want to open WhatsApp chat?")) {
+            window.location.href = "https://wa.me/923039977330";
+          }
+        }
+      });
+      emailBtn.addEventListener("click", function () {
+        if (confirm("Are you sure you want to send an email to asifhavelilakha@gmail.com?")) {
+          window.location.href = "mailto:asifhavelilakha@gmail.com";
+        }
+      });
+    });
+  </script>
+</head>
+<body>
+  <header>
+    <h1>COMSATS Sahiwal Campus - Past Papers Archive</h1>
+    <p>Select your department, course, and semester to access paid PDF papers</p>
+  </header>
+  <nav>
+    <a href="#about">About Me</a>
+    <a href="#services">Services</a>
+    <a href="#contact">Contact</a>
+    <a href="#signup">Signup</a>
+  </nav>
+  <section id="signup">
+    <h2>User Signup</h2>
+    <form>
+      <label for="signup-name">Full Name:</label>
+      <input type="text" id="signup-name" name="signup-name" required />
+      <label for="signup-email">Email:</label>
+      <input type="email" id="signup-email" name="signup-email" required />
+      <label for="signup-password">Password:</label>
+      <input type="password" id="signup-password" name="signup-password" required />
+      <button type="submit">Register Account</button>
+    </form>
+  </section>
+  <section>
+    <form id="paperForm">
+      <label for="department">Department:</label>
+      <select id="department" name="department">
+        <option value="cs">Computer Science</option>
+        <option value="se">Software Engineering</option>
+        <option value="ds">Data Science</option>
+        <option value="bba">BBA</option>
+        <option value="eng">Engineering</option>
+        <option value="food">Food Science</option>
+      </select>
+      <label for="course">Course:</label>
+      <select id="course" name="course"></select>
+      <label for="semester">Semester:</label>
+      <select id="semester" name="semester">
+        <option value="1">Semester 1</option>
+        <option value="2">Semester 2</option>
+        <option value="3">Semester 3</option>
+        <option value="4">Semester 4</option>
+        <option value="5">Semester 5</option>
+        <option value="6">Semester 6</option>
+        <option value="7">Semester 7</option>
+        <option value="8">Semester 8</option>
+      </select>
+      <button type="submit">View Paper ($1)</button>
+    </form>
+  </section>
+  <section id="payment-section">
+    <h2>Payment Information</h2>
+    <form id="paymentForm">
+      <label for="fullname">Full Name:</label>
+      <input type="text" id="fullname" name="fullname" required />
+      <label for="email">Email:</label>
+      <input type="email" id="email" name="email" required />
+      <label for="card">Card Number:</label>
+      <input type="text" id="card" name="card" maxlength="16" required />
+      <label for="exp">Expiry Date:</label>
+      <input type="text" id="exp" name="exp" placeholder="MM/YY" required />
+      <label for="cvv">CVV:</label>
+      <input type="text" id="cvv" name="cvv" maxlength="3" required />
+      <p><strong>NOTE:</strong> $1 will be transferred to: <strong>HBL 0676306247309</strong> (Bank Title: UBL)</p>
+      <button type="submit">Pay $1 and Get PDF</button>
+    </form>
+  </section>
+  <section>
+    <h2>Available Papers</h2>
+    <div class="pdf-entry">
+      <p><strong>Instructor:</strong> Sir Ali Raza</p>
+      <p><a href="#">CS101 - Midterm - Semester 1 (Download)</a></p>
+    </div>
+    <div class="pdf-entry">
+      <p><strong>Instructor:</strong> Sir Usman Latif</p>
+      <p><a href="#">SE201 - Final - Semester 4 (Download)</a></p>
+    </div>
+  </section>
+  <section id="about">
+    <h2>About Me</h2>
+    <p>My name is Muhammad Asif, a committed student of COMSATS Sahiwal Campus. I built this website to help fellow students easily access verified past papers from respected teachers of all departments. My aim is to provide a secure and efficient platform for academic preparation with no free trials — only trusted resources.</p>
+  </section>
+  <section id="services">
+    <h2>Services</h2>
+    <ul>
+      <li>Access to past papers from 1st to 8th semester</li>
+      <li>Department selection (CS, Engineering, BBA, Food Science)</li>
+      <li>Course-wise and teacher-wise paper filtering</li>
+      <li>All PDFs are downloadable upon $1 payment</li>
+      <li>Instructor's name shown in bold under every PDF</li>
+    </ul>
+  </section>
+  <section id="contact">
+    <h2>Contact</h2>
+    <p>📧 Email: <strong><button id="email-btn">asifhavelilakha@gmail.com</button></strong></p>
+    <p>📞 Call or WhatsApp: <strong><button id="call-btn">+92 303 9977330</button></strong></p>
+  </section>
+  <footer>
+    <p>Website by COMSATS Student | &copy; 2025 RarePastPapers.com</p>
+  </footer>
+</body>
+</html>
